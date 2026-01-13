@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h2>Редактировать поезд</h2>
+    <form method="post">
+        <label>Станция</label>
+        <select name="station_id">
+            {% for s in stations %}
+            <option value="{{ s.id }}" {% if s.id == train.station_id %}selected{% endif %}>
+                {{ s.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Номер</label>
+        <input name="number" value="{{ train.number }}">
+
+        <label>Маршрут</label>
+        <input name="route" value="{{ train.route }}">
+
+        <label>Время</label>
+        <input type="time" name="departure_time" value="{{ train.departure_time }}">
+
+        <label>Платформа</label>
+        <input name="platform" value="{{ train.platform }}">
+
+        <button>💾 СОХРАНИТЬ</button>
+    </form>
+</div>
+
+</body>
+</html>

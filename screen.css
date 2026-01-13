@@ -1,0 +1,96 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.board {
+    width: 100%;
+    height: 100vh;
+}
+
+/* HEADER */
+.board-header {
+    background: #b40000;
+    color: #fff;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.board-header .title {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.board-header .clock {
+    font-size: 32px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #111;
+}
+
+th {
+    padding: 16px;
+    font-size: 20px;
+    text-align: left;
+    border-bottom: 2px solid #333;
+}
+
+td {
+    padding: 18px;
+    font-size: 22px;
+    border-bottom: 1px solid #222;
+}
+
+.num {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+.route {
+    font-size: 24px;
+}
+
+.time {
+    color: #00e0ff;
+}
+
+.platform {
+    text-align: center;
+    font-weight: bold;
+}
+
+.status {
+    font-weight: bold;
+}
+
+/* STATUS COLORS */
+.boarding .status {
+    color: yellow;
+    animation: blink 1s infinite;
+}
+
+.left {
+    opacity: 0.4;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}

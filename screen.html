@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ station.name }} — Расписание</title>
+
+    <!-- автообновление -->
+    <meta http-equiv="refresh" content="10">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='screen.css') }}">
+</head>
+<body>
+
+<div class="board">
+
+    <!-- HEADER -->
+    <div class="board-header">
+        <div class="title">Расписание</div>
+        <div class="clock" id="clock"></div>
+    </div>
+
+    <!-- TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Маршрут</th>
+                <th>Отправление</th>
+                <th>Путь</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for t in trains %}
+            <tr class="
+                {% if t.status() == 'Посадка' %}boarding{% endif %}
+                {% if t.status() == 'Уехал' %}left{% endif %}
+            ">
+                <td class="num">{{ t.number }}</td>
+                <td class="route">{{ t.route }}</td>
+                <td class="time">{{ t.departure_time.strftime('%H:%M') }}</td>
+                <td class="platform">{{ t.platform }}</td>
+                <td class="status">{{ t.status() }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<!-- CLOCK -->
+<script>
+function updateClock(){
+    const now = new Date();
+    document.getElementById("clock").innerText =
+        now.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+/* fullscreen */
+document.addEventListener("click", () => {
+    document.documentElement.requestFullscreen();
+});
+</script>
+<script>
+const boardingAnnouncements = {};
+const fiveMinAnnouncements = {};
+
+function getFemaleVoice() {
+    const voices = speechSynthesis.getVoices();
+    return voices.find(v =>
+        v.lang === "ru-RU" &&
+        (v.name.toLowerCase().includes("female") ||
+         v.name.toLowerCase().includes("anna") ||
+         v.name.toLowerCase().includes("irina"))
+    ) || voices.find(v => v.lang === "ru-RU");
+}
+
+function speak(text) {
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = "ru-RU";
+    msg.rate = 0.9;
+    msg.pitch = 1.2;
+
+    const voice = getFemaleVoice();
+    if (voice) msg.voice = voice;
+
+    speechSynthesis.speak(msg);
+}
+
+function checkAnnouncements() {
+    document.querySelectorAll("tr[data-status]").forEach(row => {
+
+        const train = row.children[0].innerText;
+        const route = row.children[1].innerText;
+        const time = row.children[2].innerText;
+        const platform = row.children[3].innerText;
+        const status = row.dataset.status;
+
+        const key = train + "_" + platform;
+        const now = Date.now();
+
+        /* ---------- ПОСАДКА (каждые 5 минут) ---------- */
+        if (status === "Посадка") {
+
+            if (!boardingAnnouncements[key]) {
+                boardingAnnouncements[key] = 0;
+            }
+
+            if (now - boardingAnnouncements[key] >= 300000) {
+                boardingAnnouncements[key] = now;
+
+                speak(
+                    `Внимание! Началась посадка на поезд номер ${train}.
+                     Маршрут ${route}.
+                     Путь ${platform}.`
+                );
+            }
+        }
+
+        /* ---------- 5 МИНУТ ДО ОТПРАВЛЕНИЯ (ОДИН РАЗ) ---------- */
+        if (row.dataset.minutes === "5") {
+
+            if (!fiveMinAnnouncements[key]) {
+                fiveMinAnnouncements[key] = true;
+
+                speak(
+                    `Внимание! До отправления поезда номер ${train},
+                     следующего по маршруту ${route},
+                     осталось пять минут.`
+                );
+            }
+        }
+
+    });
+}
+
+// проверяем каждые 10 секунд
+setInterval(checkAnnouncements, 10000);
+
+// обязательная инициализация голосов
+speechSynthesis.onvoiceschanged = () => {};
+</script>
+
+</body>
+</html>

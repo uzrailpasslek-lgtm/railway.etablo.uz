@@ -1,0 +1,7 @@
+Flask
+Flask-SQLAlchemy
+gunicorn
+flask
+flask_sqlalchemy
+requests
+beautifulsoup4

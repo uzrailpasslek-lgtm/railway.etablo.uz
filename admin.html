@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ЖД Табло — Админка</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+<div class="header">
+    <img src="{{ url_for('static', filename='logo.png') }}">
+</div>
+
+<div class="card">
+    <h2>Добавить поезд</h2>
+    <form method="post" action="/admin/add_train">
+        <label>Станция</label>
+        <select name="station_id">
+            {% for s in stations %}
+            <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Номер поезда</label>
+        <input name="number" required>
+
+        <label>Маршрут</label>
+        <input name="route" required>
+
+        <label>Время отправления</label>
+        <input type="time" name="departure_time" required>
+
+        <label>Платформа</label>
+        <input name="platform" required>
+
+        <button>➕ ДОБАВИТЬ</button>
+    </form>
+</div>
+
+<div class="card table-card">
+    <h2>Список поездов</h2>
+    <table>
+        <tr>
+            <th>№</th>
+            <th>Маршрут</th>
+            <th>Время</th>
+            <th>Платф.</th>
+            <th>Статус</th>
+            <th></th>
+        </tr>
+
+        {% for t in trains %}
+        <tr>
+            <td>{{ t.number }}</td>
+            <td>{{ t.route }}</td>
+            <td>{{ t.departure_time }}</td>
+            <td>{{ t.platform }}</td>
+            <td>
+                {% if t.status() == "Ожидается" %}
+                    <span class="wait">🟢 Ожидается</span>
+                {% elif t.status() == "Посадка" %}
+                    <span class="boarding">🟡 Посадка</span>
+                {% else %}
+                    <span class="left">🔴 Уехал</span>
+                {% endif %}
+            </td>
+            <td class="action">
+                <a href="/admin/edit/{{ t.id }}">✏️</a>
+                <a href="/admin/delete/{{ t.id }}">❌</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

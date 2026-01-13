@@ -1,0 +1,97 @@
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #0d2a45, #071523);
+    color: #fff;
+}
+
+.header {
+    position: fixed;
+    top: 20px;
+    left: 30px;
+    right: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header img {
+    height: 50px;
+}
+
+.header a {
+    color: #ff6b6b;
+    text-decoration: none;
+}
+
+.card {
+    width: 520px;
+    background: rgba(15, 42, 68, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 120px auto 40px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.45);
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+label {
+    font-size: 13px;
+}
+
+input, select {
+    width: 100%;
+    margin: 6px 0 16px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #1abc9c;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #17a589;
+}
+
+.table-card {
+    width: 900px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px 8px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.wait { color: #2ecc71; }
+.boarding { color: #f1c40f; }
+.left { color: #e74c3c; }
+
+.action a {
+    margin-right: 10px;
+    font-size: 18px;
+    text-decoration: none;
+}

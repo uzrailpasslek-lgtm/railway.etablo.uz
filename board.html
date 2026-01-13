@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="/static/socket.js"></script>
+</head>
+<body>
+
+<table>
+<tr>
+  <th>Поезд</th>
+  <th>Маршрут</th>
+  <th>Время</th>
+  <th>Платформа</th>
+</tr>
+
+{% for t in trains %}
+<tr>
+  <td>{{ t.number }}</td>
+  <td>{{ t.route }}</td>
+  <td>{{ t.departure_time }}</td>
+  <td>{{ t.platform }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
